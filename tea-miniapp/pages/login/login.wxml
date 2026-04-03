@@ -1,0 +1,45 @@
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"/>
+    <text class="title">茗茶轩</text>
+    <text class="subtitle">品味生活，从一杯好茶开始</text>
+  </view>
+
+  <view class="login-content">
+    <view class="login-box">
+      <text class="login-title">欢迎使用</text>
+      <text class="login-desc">登录后即可购买商品和学习课程</text>
+
+      <button 
+        class="login-btn" 
+        open-type="getUserInfo" 
+        bindgetuserinfo="onGetUserInfo"
+        wx:if="{{!canIUseGetUserProfile}}"
+      >
+        <image src="/images/wechat.png" mode="aspectFit"/>
+        <text>微信一键登录</text>
+      </button>
+
+      <button 
+        class="login-btn" 
+        bindtap="onLogin"
+        wx:else
+      >
+        <image src="/images/wechat.png" mode="aspectFit"/>
+        <text>微信一键登录</text>
+      </button>
+
+      <view class="agreement">
+        <checkbox checked="{{agreed}}" bindtap="onAgreeChange"/>
+        <text>我已阅读并同意</text>
+        <text class="link" bindtap="showUserAgreement">《用户协议》</text>
+        <text>和</text>
+        <text class="link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <text>© 2024 茗茶轩 版权所有</text>
+  </view>
+</view>

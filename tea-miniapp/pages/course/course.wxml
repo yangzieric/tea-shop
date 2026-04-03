@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearch">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit"/>
+      <text class="search-placeholder">搜索课程...</text>
+    </view>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view class="category-tabs" scroll-x="true">
+    <view 
+      class="tab-item {{currentCategory === 0 ? 'active' : ''}}" 
+      bindtap="onCategorySelect"
+      data-id="0"
+    >
+      <text>全部</text>
+    </view>
+    <view 
+      class="tab-item {{currentCategory === item.id ? 'active' : ''}}" 
+      wx:for="{{categories}}" 
+      wx:key="id"
+      bindtap="onCategorySelect"
+      data-id="{{item.id}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 课程列表 -->
+  <scroll-view class="course-scroll" scroll-y="true" bindscrolltolower="onLoadMore">
+    <view class="course-grid">
+      <view class="course-card" wx:for="{{courses}}" wx:key="id" bindtap="onCourseTap" data-id="{{item.id}}">
+        <view class="course-image">
+          <image src="{{item.cover_image}}" mode="aspectFill"/>
+          <view class="course-badge" wx:if="{{item.status === 2}}">推荐</view>
+          <view class="course-duration" wx:if="{{item.duration}}">{{item.duration}}分钟</view>
+        </view>
+        <view class="course-info">
+          <text class="course-name">{{item.name}}</text>
+          <text class="course-desc">{{item.description}}</text>
+          <view class="course-meta">
+            <text class="access-times">{{item.access_times}}次学习</text>
+            <text class="valid-days">有效期{{item.valid_days}}天</text>
+          </view>
+          <view class="course-bottom">
+            <text class="price">{{item.price}}</text>
+            <text class="students">{{item.sales || 0}}人已购</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="load-more" wx:if="{{loading}}">加载中...</view>
+    <view class="load-more" wx:if="{{noMore}}">没有更多了</view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!loading && courses.length === 0}}">
+      <image src="/images/empty.png" mode="aspectFit"/>
+      <text>暂无课程</text>
+    </view>
+  </scroll-view>
+</view>

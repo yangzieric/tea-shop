@@ -1,0 +1,127 @@
+.category-container {
+  display: flex;
+  height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 左侧导航 */
+.category-sidebar {
+  width: 180rpx;
+  height: 100%;
+  background: #fff;
+  border-right: 1rpx solid #eee;
+}
+
+.sidebar-item {
+  position: relative;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.sidebar-item.active {
+  color: #2E7D32;
+  background: #f5f5f5;
+  font-weight: 500;
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #2E7D32 0%, #4CAF50 100%);
+  border-radius: 0 3rpx 3rpx 0;
+}
+
+/* 右侧内容 */
+.category-content {
+  flex: 1;
+  height: 100%;
+  padding: 20rpx;
+}
+
+.category-banner {
+  position: relative;
+  height: 200rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.category-banner image {
+  width: 100%;
+  height: 100%;
+}
+
+.category-banner .category-name {
+  position: absolute;
+  bottom: 20rpx;
+  left: 20rpx;
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 商品列表 */
+.product-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.product-card:nth-child(odd) {
+  margin-right: 20rpx;
+}
+
+.product-img {
+  width: 100%;
+  height: 240rpx;
+}
+
+.product-info {
+  padding: 16rpx;
+}
+
+.product-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-origin {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sales {
+  font-size: 22rpx;
+  color: #999;
+}

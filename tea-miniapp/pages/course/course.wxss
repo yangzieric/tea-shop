@@ -1,0 +1,160 @@
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx 30rpx;
+  background: #fff;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 16rpx 30rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  opacity: 0.5;
+}
+
+.search-placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 分类标签 */
+.category-tabs {
+  white-space: nowrap;
+  background: #fff;
+  padding: 0 20rpx 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 16rpx 30rpx;
+  margin-right: 16rpx;
+  font-size: 28rpx;
+  color: #666;
+  background: #f5f5f5;
+  border-radius: 32rpx;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #fff;
+  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+}
+
+/* 课程滚动区域 */
+.course-scroll {
+  height: calc(100vh - 200rpx);
+  padding: 20rpx;
+}
+
+/* 课程网格 */
+.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.course-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.course-card:nth-child(odd) {
+  margin-right: 20rpx;
+}
+
+.course-image {
+  position: relative;
+  width: 100%;
+  height: 200rpx;
+}
+
+.course-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.course-badge {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #f44336 100%);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.course-duration {
+  position: absolute;
+  bottom: 12rpx;
+  right: 12rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.course-info {
+  padding: 20rpx;
+}
+
+.course-name {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.course-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.course-meta {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.access-times,
+.valid-days {
+  font-size: 20rpx;
+  color: #999;
+  background: #f5f5f5;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+  margin-right: 8rpx;
+}
+
+.course-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.students {
+  font-size: 22rpx;
+  color: #999;
+}

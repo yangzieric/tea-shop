@@ -1,0 +1,73 @@
+<view class="course-container">
+  <!-- 课程封面 -->
+  <view class="course-cover">
+    <image src="{{course.cover_image}}" mode="aspectFill"/>
+    <view class="play-btn" wx:if="{{course.video_url}}" bindtap="previewVideo">
+      <image src="/images/play.png" mode="aspectFit"/>
+    </view>
+  </view>
+
+  <!-- 课程信息 -->
+  <view class="course-info-card">
+    <text class="course-name">{{course.name}}</text>
+    <text class="course-desc">{{course.description}}</text>
+    <view class="course-meta">
+      <text class="meta-item">{{course.duration}}分钟</text>
+      <text class="meta-item">{{course.access_times}}次学习</text>
+      <text class="meta-item">有效期{{course.valid_days}}天</text>
+    </view>
+    <view class="course-price-row">
+      <text class="price">{{course.price}}</text>
+      <text class="students">{{course.sales || 0}}人已购</text>
+    </view>
+  </view>
+
+  <!-- 课程内容 -->
+  <view class="content-card">
+    <view class="card-title">课程内容</view>
+    <rich-text nodes="{{course.content}}"></rich-text>
+  </view>
+
+  <!-- 已购买信息 -->
+  <view class="access-info" wx:if="{{access}}">
+    <view class="access-title">学习权限</view>
+    <view class="access-item">
+      <text>剩余次数</text>
+      <text class="highlight">{{access.remain_times}}次</text>
+    </view>
+    <view class="access-item">
+      <text>总次数</text>
+      <text>{{access.total_times}}次</text>
+    </view>
+    <view class="access-item" wx:if="{{access.valid_end_at}}">
+      <text>有效期至</text>
+      <text>{{access.valid_end_at}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar safe-area-bottom">
+    <view class="action-btns">
+      <view class="action-btn" bindtap="goHome">
+        <image src="/images/home.png" mode="aspectFit"/>
+        <text>首页</text>
+      </view>
+      <view class="action-btn" bindtap="goToMyCourses">
+        <image src="/images/course.png" mode="aspectFit"/>
+        <text>我的课程</text>
+      </view>
+    </view>
+    <view class="buy-btns">
+      <button 
+        class="btn-study" 
+        bindtap="startStudy"
+        wx:if="{{access && access.remain_times > 0}}"
+      >立即学习</button>
+      <button 
+        class="btn-buy" 
+        bindtap="buyCourse"
+        wx:else
+      >立即购买</button>
+    </view>
+  </view>
+</view>

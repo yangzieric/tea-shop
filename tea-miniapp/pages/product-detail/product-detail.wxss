@@ -1,0 +1,156 @@
+.product-container {
+  padding-bottom: 120rpx;
+}
+
+/* 商品图片轮播 */
+.product-gallery {
+  height: 600rpx;
+}
+
+.product-gallery image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 商品信息卡片 */
+.product-info-card {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.price {
+  font-size: 48rpx;
+  color: #f44336;
+  font-weight: bold;
+}
+
+.price::before {
+  content: '¥';
+  font-size: 32rpx;
+}
+
+.origin-price {
+  font-size: 28rpx;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 20rpx;
+}
+
+.product-name {
+  display: block;
+  font-size: 36rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.product-tags {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.product-tags .tag {
+  font-size: 24rpx;
+  color: #2E7D32;
+  background: rgba(46, 125, 50, 0.1);
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+}
+
+.product-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 详情卡片 */
+.detail-card {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 16rpx 20rpx;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-btns {
+  display: flex;
+}
+
+.action-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 30rpx;
+}
+
+.action-btn image {
+  width: 44rpx;
+  height: 44rpx;
+  margin-bottom: 4rpx;
+}
+
+.action-btn text {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.buy-btns {
+  flex: 1;
+  display: flex;
+  margin-left: 20rpx;
+}
+
+.btn-add-cart,
+.btn-buy {
+  flex: 1;
+  padding: 24rpx 0;
+  border: none;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.btn-add-cart {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  margin-right: 16rpx;
+}
+
+.btn-buy {
+  background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+}
+
+.btn-add-cart::after,
+.btn-buy::after {
+  border: none;
+}

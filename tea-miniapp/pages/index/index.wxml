@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearch">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit"/>
+      <text class="search-placeholder">搜索茶叶、课程...</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <swiper class="banner" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+    <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-item="{{item}}">
+      <image src="{{item.image}}" mode="aspectFill"/>
+    </swiper-item>
+  </swiper>
+
+  <!-- 分类入口 -->
+  <view class="category-grid">
+    <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+      <image src="{{item.icon}}" mode="aspectFit"/>
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="notice-bar" wx:if="{{notice}}">
+    <image src="/images/notice.png" mode="aspectFit"/>
+    <swiper class="notice-swiper" vertical="true" autoplay="true" interval="3000">
+      <swiper-item>
+        <text>{{notice}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 推荐商品 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">精选好茶</text>
+      <text class="section-more" bindtap="goToMoreProducts">更多 ></text>
+    </view>
+    <view class="product-grid">
+      <view class="product-item" wx:for="{{products}}" wx:key="id" bindtap="onProductTap" data-id="{{item.id}}">
+        <view class="product-image">
+          <image src="{{item.cover_image}}" mode="aspectFill"/>
+          <view class="product-tag" wx:if="{{item.status === 2}}">推荐</view>
+        </view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.origin}} · {{item.weight}}</text>
+          <view class="product-price-row">
+            <text class="price">{{item.price}}</text>
+            <text class="price-origin" wx:if="{{item.origin_price > item.price}}">{{item.origin_price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐课程 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">茶艺课程</text>
+      <text class="section-more" bindtap="goToMoreCourses">更多 ></text>
+    </view>
+    <view class="course-list">
+      <view class="course-item" wx:for="{{courses}}" wx:key="id" bindtap="onCourseTap" data-id="{{item.id}}">
+        <image class="course-image" src="{{item.cover_image}}" mode="aspectFill"/>
+        <view class="course-info">
+          <text class="course-name">{{item.name}}</text>
+          <text class="course-desc">{{item.description}}</text>
+          <view class="course-meta">
+            <text class="course-duration" wx:if="{{item.duration}}">{{item.duration}}分钟</text>
+            <text class="course-access">{{item.access_times}}次学习</text>
+          </view>
+          <view class="course-price-row">
+            <text class="price">{{item.price}}</text>
+            <text class="course-students">{{item.sales || 0}}人已购</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore}}">没有更多了</view>
+</view>

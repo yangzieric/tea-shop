@@ -1,0 +1,43 @@
+<view class="bind-container">
+  <view class="bind-header">
+    <image class="phone-icon" src="/images/phone.png" mode="aspectFit"/>
+    <text class="title">绑定手机号</text>
+    <text class="subtitle">为了保障您的账户安全，请绑定手机号</text>
+  </view>
+
+  <view class="bind-content">
+    <view class="phone-display" wx:if="{{phoneNumber}}">
+      <text class="label">已绑定手机号</text>
+      <text class="number">{{phoneNumber}}</text>
+    </view>
+
+    <button 
+      class="bind-btn {{phoneNumber ? 'bound' : ''}}"
+      open-type="getPhoneNumber" 
+      bindgetphonenumber="onGetPhoneNumber"
+    >
+      <image src="/images/wechat.png" mode="aspectFit"/>
+      <text>{{phoneNumber ? '更换手机号' : '微信一键绑定'}}</text>
+    </button>
+
+    <view class="skip-btn" bindtap="onSkip" wx:if="{{!phoneNumber}}">
+      <text>暂不绑定，先逛逛</text>
+    </view>
+
+    <view class="tips">
+      <text>绑定手机号后，您可以：</text>
+      <view class="tip-item">
+        <text class="dot">•</text>
+        <text>接收订单状态通知</text>
+      </view>
+      <view class="tip-item">
+        <text class="dot">•</text>
+        <text>快速登录，无需重复授权</text>
+      </view>
+      <view class="tip-item">
+        <text class="dot">•</text>
+        <text>保障账户安全</text>
+      </view>
+    </view>
+  </view>
+</view>
